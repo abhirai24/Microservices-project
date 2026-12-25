@@ -11,11 +11,11 @@ namespace Catalog.Controllers
 {
     [Route("api/v1/[controller]")]
     [ApiController]
-    public class CatalogContoller : ControllerBase
+    public class CatalogController : ControllerBase
     {
         private readonly IMediator _mediator;
 
-        public CatalogContoller(IMediator mediator)
+        public CatalogController(IMediator mediator)
         {
             _mediator = mediator;
         }
@@ -60,7 +60,7 @@ namespace Catalog.Controllers
         }
 
 
-        [HttpDelete]
+        [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteProduct(string id)
         {
             var command = new DeleteProductByIdCommand(id);

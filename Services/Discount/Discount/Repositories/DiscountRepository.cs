@@ -10,14 +10,14 @@ namespace Discount.Repositories
 
         public DiscountRepository(IConfiguration configuration)
         {
-            _connectionString = configuration.GetValue<string>("DataBaseSettings:ConnectionSString");
+            _connectionString = configuration.GetValue<string>("DatabaseSettings:ConnectionString");
         }
         public async Task<bool> CreateDiscount(Coupon coupon)
         {
             await using var connection = new NpgsqlConnection(_connectionString);
             var affected = await connection.ExecuteAsync(
                 "Insert Into Coupon (ProductName, Amount, Description) VALUES (@ProductName, @Amount, @Description)",
-                 new {coupon.ProductName, coupon.Amounnt, coupon.Description}
+                 new {coupon.ProductName, coupon.Amount, coupon.Description}
                 );
             return affected > 0;
         }
@@ -43,7 +43,7 @@ namespace Discount.Repositories
             return coupon ?? new Coupon
             {
                 ProductName = "No Discount",
-                Amounnt = 0,
+                Amount = 0,
                 Description = "No Discount Availabe",
             };
 
@@ -53,7 +53,7 @@ namespace Discount.Repositories
         {
             await using var connection = new NpgsqlConnection(_connectionString);
 
-            var affected = await connection.ExecuteAsync("UPDATE Coupon SET ProductName = @ProductName, Description = @Description, Amounnt = @Amount where Id = @Id", new { coupon.ProductName, coupon.Description, coupon.Amounnt });
+            var affected = await connection.ExecuteAsync("UPDATE Coupon SET ProductName = @ProductName, Description = @Description, Amount = @Amount where Id = @Id", new { coupon.Id, coupon.ProductName, coupon.Description, coupon.Amount });
             return affected > 0;
         }
 

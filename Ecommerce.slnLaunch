@@ -21,6 +21,21 @@
         "Path": "Services\\Ordering\\Ordering.csproj",
         "Action": "Start",
         "DebugTarget": "https"
+      },
+      {
+        "Path": "Services\\Payment\\Payment.csproj",
+        "Action": "Start",
+        "DebugTarget": "Payment"
+      },
+      {
+        "Path": "Services\\Identity\\Identity.csproj",
+        "Action": "Start",
+        "DebugTarget": "https"
+      },
+      {
+        "Path": "ApiGateway\\ApiGateway.csproj",
+        "Action": "Start",
+        "DebugTarget": "https"
       }
     ]
   }

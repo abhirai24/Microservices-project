@@ -13,7 +13,7 @@ namespace Discount.Mappers
                     coupon.Id,
                     coupon.ProductName,
                     coupon.Description,
-                    coupon.Amounnt
+                    coupon.Amount
                 );
         }
 
@@ -23,7 +23,7 @@ namespace Discount.Mappers
             {
                 ProductName = command.ProductName,
                 Description = command.Description,
-                Amounnt = command.Amount
+                Amount = command.Amount
             };
         }
         public static Coupon ToEntity(this UpdateDiscountCommand command)
@@ -33,7 +33,7 @@ namespace Discount.Mappers
                 Id = command.Id,
                 ProductName = command.ProductName,
                 Description = command.Description,
-                Amounnt = command.Amount
+                Amount = command.Amount
             };
         }
 
