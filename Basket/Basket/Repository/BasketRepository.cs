@@ -13,7 +13,7 @@ namespace Basket.Repository
         }
         public async Task DeleteBasket(string userName)
         {
-            await _redisCache.RefreshAsync(userName);
+            await _redisCache.RemoveAsync(userName);
         }
 
         public async Task<ShoppingCart> GetBasket(string userName)

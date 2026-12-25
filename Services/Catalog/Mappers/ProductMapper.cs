@@ -64,6 +64,7 @@ namespace Catalog.Mapppers
         {
             return new Product
             {
+                Id = command.Id,
                 Name = command.Name,
                 Summary = command.Summary,
                 Description = command.Description,
